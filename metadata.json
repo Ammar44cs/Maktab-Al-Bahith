@@ -1,0 +1,6 @@
+{
+  "name": "تفسير MCP — منصة الدراسات القرآنية",
+  "description": "منصة متكاملة للربط المباشر مع خادم Tafsir MCP الرسمي (مركز تفسير للدراسات القرآنية) لاستعراض القرآن الكريم والتفاسير المعتمدة والتحليل اللغوي والبحث الذكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    --font-quran: "Amiri", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --canvas: #f6f1e7;
+    --surface: #fbf8f2;
+    --surface-subtle: #efe7d8;
+    --border-hairline: #dfd5c3;
+    --ink: #2b2017;
+    --ink-muted: #6f5d4c;
+    --walnut: #4a3525;
+    --gold: #9a7638;
+  }
+
+  .dark {
+    --canvas: #1f1e1c;
+    --surface: #272522;
+    --surface-subtle: #2f2c28;
+    --border-hairline: #3d3933;
+    --ink: #ddd6c9;
+    --ink-muted: #9f978a;
+    --walnut: #c5ae8a;
+    --gold: #a88f68;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+}
+
+.font-quran {
+  font-family: var(--font-quran);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.scholar-editor:empty::before {
+  content: attr(data-placeholder);
+  color: rgba(111, 93, 76, 0.6);
+  pointer-events: none;
+}
+
+.dark .scholar-editor:empty::before {
+  color: rgba(159, 151, 138, 0.55);
+}
+
+.scholar-editor h2 {
+  font-family: var(--font-quran);
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-top: 1.1rem;
+  margin-bottom: 0.45rem;
+  line-height: 1.5;
+  color: var(--walnut);
+}
+
+.scholar-editor h3 {
+  font-family: var(--font-quran);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 0.9rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.scholar-editor p {
+  margin-bottom: 0.65rem;
+  line-height: 2;
+}
+
+.scholar-editor blockquote {
+  border-right: 2px solid var(--gold);
+  background-color: var(--surface-subtle);
+  padding: 0.75rem 1rem;
+  margin: 0.85rem 0;
+  border-radius: 0.5rem;
+  line-height: 1.95;
+}
+
+.scholar-editor blockquote.ayah-block {
+  font-family: var(--font-quran);
+  font-size: 1.45rem;
+  text-align: center;
+  border-right: none;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  line-height: 2.15;
+}
+
+.scholar-editor ul {
+  list-style-type: disc;
+  list-style-position: inside;
+  padding-right: 0.75rem;
+  margin: 0.5rem 0 0.75rem;
+  text-align: right;
+}
+
+.scholar-editor ol {
+  list-style-type: arabic-indic;
+  list-style-position: inside;
+  padding-right: 0.75rem;
+  margin: 0.5rem 0 0.75rem;
+  text-align: right;
+}
+
+.scholar-editor li {
+  margin-bottom: 0.3rem;
+  line-height: 1.9;
+}
+
+.scholar-editor hr {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  margin: 1.2rem 0;
+}
+
+.scholar-editor mark {
+  background-color: rgba(154, 118, 56, 0.22);
+  color: inherit;
+  padding: 0 0.2rem;
+  border-radius: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
